@@ -13,6 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Chapada dos Guimarães - MT',
             status: 'Em Execução',
             category: 'execucao',
+            categories: ['residencial', 'execucao'],
+            typeLabel: 'Residencial Alto Padrão',
             description: 'Construção residencial de alto padrão em Chapada dos Guimarães. Execução cuidadosa da fundação, perfurações profundas, concretagem e estruturação de alvenaria e pilares reforçados.',
             mainImg: 'assets/img/IMAGENS/OBRA-CHAPADA/20260902_141943.jpg.webp',
             folder: 'assets/img/IMAGENS/OBRA-CHAPADA/',
@@ -33,6 +35,8 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Condomínio Florais, Cuiabá - MT',
             status: 'Concluída',
             category: 'concluida',
+            categories: ['residencial', 'concluida'],
+            typeLabel: 'Condomínio Fechado • Alto Padrão',
             description: 'Construção residencial de alto padrão em condomínio fechado. Obra executada do alicerce ao acabamento fino com ampla garagem, pavimentação moderna com pedras e alto padrão de sofisticação.',
             mainImg: 'assets/img/IMAGENS/OBRA-FLORAIS/IMG_0608.webp',
             folder: 'assets/img/IMAGENS/OBRA-FLORAIS/',
@@ -50,6 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Bairro Jardim Itália, Cuiabá - MT',
             status: 'Concluída',
             category: 'concluida',
+            categories: ['residencial', 'reforma', 'concluida'],
+            typeLabel: 'Reforma de Luxo, Piscina & Gourmet',
             description: 'Projeto de reforma integral e modernização completa. Inclui construção de piscina personalizada, nova cobertura e criação de área gourmet de alto luxo com iluminação planejada e acabamentos nobres.',
             mainImg: 'assets/img/IMAGENS/OBRA-EDMUNDO-ITALIA/IMG_0106.webp',
             folder: 'assets/img/IMAGENS/OBRA-EDMUNDO-ITALIA/',
@@ -88,6 +94,8 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Centro, Cuiabá - MT',
             status: 'Concluída',
             category: 'concluida',
+            categories: ['comercial', 'reforma', 'concluida'],
+            typeLabel: 'Reforma Comercial & Telhado',
             description: 'Ampla reforma comercial e preparação técnica para nova identidade visual. O projeto inclui revitalização completa do telhado frontal e reestruturação interna.',
             mainImg: 'assets/img/IMAGENS/OBRA-CENTRO-LABISA/TELHADOPRONTO-1.webp',
             folder: 'assets/img/IMAGENS/OBRA-CENTRO-LABISA/',
@@ -106,6 +114,8 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Bairro Leblon, Cuiabá - MT',
             status: 'Concluída',
             category: 'concluida',
+            categories: ['residencial', 'reforma', 'concluida'],
+            typeLabel: 'Reforma Residencial & Barracão',
             description: 'Projeto versátil de reforma residencial incluindo revitalização total de barracão e casa principal, priorizando modernização de acabamentos e infraestrutura.',
             mainImg: 'assets/img/IMAGENS/OBRA-LEBLON-REFORMA/20260211_154200.webp',
             folder: 'assets/img/IMAGENS/OBRA-LEBLON-REFORMA/',
@@ -126,6 +136,8 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Lago do Manso - MT',
             status: 'Concluída',
             category: 'concluida',
+            categories: ['residencial', 'concluida'],
+            typeLabel: 'Residencial & Área de Lazer',
             description: 'Construção de área de lazer em terreno complexo. Logística diferenciada para garantir o padrão R-SENA em área de difícil acesso.',
             mainImg: 'assets/img/IMAGENS/OBRA-MANSO/13-ObraManso.webp',
             folder: 'assets/img/IMAGENS/OBRA-MANSO/',
@@ -137,6 +149,8 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Juína - MT',
             status: 'Concluída',
             category: 'concluida',
+            categories: ['comercial', 'concluida'],
+            typeLabel: 'Obra Estrutural no Interior',
             description: 'Obra de escala média no interior do estado. Provamos nossa capacidade logística de mobilizar equipe e materiais para garantir a qualidade fora da capital.',
             mainImg: 'assets/img/IMAGENS/OBRA-JUINA/14-ObraJuina.webp',
             folder: 'assets/img/IMAGENS/OBRA-JUINA/',
@@ -148,6 +162,8 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Cuiabá - MT',
             status: 'Concluída',
             category: 'concluida',
+            categories: ['comercial', 'reforma', 'concluida'],
+            typeLabel: 'Reforma Comercial & Fachada',
             description: 'Revitalização de espaço comercial com troca de fachadas, pisos e instalações elétricas corporativas.',
             mainImg: 'assets/img/IMAGENS/OBRA-CENTRO-SUL/16-ObraCentroSul.webp',
             folder: 'assets/img/IMAGENS/OBRA-CENTRO-SUL/',
@@ -162,6 +178,8 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Cuiabá - Centro',
             status: 'Concluída',
             category: 'concluida',
+            categories: ['comercial', 'reforma', 'concluida'],
+            typeLabel: 'Manutenção Predial & Estrutural',
             description: 'Manutenção estrutural e reformas em edifícios comerciais no coração da capital, com foco em segurança e preservação.',
             mainImg: 'assets/img/IMAGENS/OBRA-CENTRO-NORTE/18-ObraCentroNorte.webp',
             folder: 'assets/img/IMAGENS/OBRA-CENTRO-NORTE/',
@@ -173,6 +191,8 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Centro, Cuiabá - MT',
             status: 'Concluída',
             category: 'concluida',
+            categories: ['comercial', 'concluida'],
+            typeLabel: 'Infraestrutura Corporativa',
             description: 'Instalações comerciais e infraestrutura tecnológica. Especializada em ambientes de alta tecnologia e datacenter.',
             mainImg: 'assets/img/IMAGENS/OBRA-TELEVIDEO/20-ObraTelevideo.webp',
             folder: 'assets/img/IMAGENS/OBRA-TELEVIDEO/',
@@ -184,6 +204,8 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Cuiabá - MT',
             status: 'Concluída',
             category: 'concluida',
+            categories: ['comercial', 'residencial', 'concluida'],
+            typeLabel: 'Engenharia de Contenção & Arrimo',
             description: 'Engenharia de contenção e muros de arrimo com foco em segurança máxima e sistema de drenagem eficiente.',
             mainImg: 'assets/img/IMAGENS/OBRA-MURO/22-ObraMuro.webp',
             folder: 'assets/img/IMAGENS/OBRA-MURO/',
@@ -199,29 +221,51 @@ document.addEventListener('DOMContentLoaded', () => {
     const prevBtn = document.getElementById('carousel-prev');
     const nextBtn = document.getElementById('carousel-next');
     const indicatorsContainer = document.getElementById('carousel-indicators');
+    const carouselCounter = document.getElementById('carousel-counter');
     
     let currentSlide = 0;
     let slidesCount = 0;
+
+    // Atualiza contadores dos filtros automaticamente
+    function updateTabCounts() {
+        tabBtns.forEach(btn => {
+            const filter = btn.dataset.filter;
+            const countEl = btn.querySelector('.tab-count');
+            if (!countEl) return;
+            const count = filter === 'all'
+                ? projects.length
+                : projects.filter(p => (p.categories && p.categories.includes(filter)) || p.category === filter).length;
+            countEl.textContent = count;
+        });
+    }
     
     // --- Gallery Logic ---
     function renderProjects(filter = 'all') {
         galleryContainer.innerHTML = '';
         
-        const filtered = projects.filter(p => filter === 'all' || p.category === filter);
+        const filtered = projects.filter(p => {
+            if (filter === 'all') return true;
+            if (p.categories && p.categories.includes(filter)) return true;
+            return p.category === filter;
+        });
         
         filtered.forEach(project => {
+            const photosTotal = [...new Set(project.images)].length;
             const card = document.createElement('div');
             card.className = 'project-card reveal';
             card.innerHTML = `
                 <div class="project-status ${project.category === 'concluida' ? 'completed' : ''}">
                     ${project.status}
                 </div>
-                <img src="${project.mainImg}" alt="${project.title}" loading="lazy">
+                <div class="project-photo-count">
+                    <i class="fas fa-camera"></i> ${photosTotal} ${photosTotal > 1 ? 'fotos' : 'foto'}
+                </div>
+                <img src="${project.mainImg}" alt="${project.title} em ${project.location} - R-SENA Construções" loading="lazy">
                 <div class="project-overlay">
                     <p>${project.location}</p>
                     <h3>${project.title}</h3>
                     <div class="view-btn">
-                        <span>Ver Obras</span>
+                        <span>Ver Galeria da Obra (${photosTotal})</span>
                         <i class="fas fa-arrow-right"></i>
                     </div>
                 </div>
@@ -242,7 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('modal-location').innerText = project.location;
         document.getElementById('modal-status').innerText = project.status;
         document.getElementById('modal-description').innerText = project.description;
-        document.getElementById('modal-badge').innerText = project.category === 'execucao' ? 'Obra em Execução' : 'Obra Concluída';
+        document.getElementById('modal-badge').innerText = project.typeLabel || (project.category === 'execucao' ? 'Obra em Execução' : 'Obra Concluída');
         
         // Carousel setup
         carouselTrack.innerHTML = '';
@@ -262,11 +306,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         slidesCount = sortedImages.length;
+
+        const photosCountEl = document.getElementById('modal-photos-count');
+        if (photosCountEl) {
+            photosCountEl.innerText = `${slidesCount} ${slidesCount > 1 ? 'fotos reais desta obra' : 'foto registrada da obra'}`;
+        }
+
+        const modalWhatsappBtn = document.getElementById('modal-whatsapp-btn');
+        if (modalWhatsappBtn) {
+            const customMsg = `Olá Mestre Ivanildo! Vi a obra "${project.title}" (${project.location}) no site da R-SENA e gostaria de solicitar um orçamento.`;
+            modalWhatsappBtn.href = `https://wa.me/5565984590908?text=${encodeURIComponent(customMsg)}`;
+        }
         
         sortedImages.forEach((imgName, index) => {
             const slide = document.createElement('div');
             slide.className = 'carousel-slide';
-            slide.innerHTML = `<img src="${project.folder}${imgName}" alt="${project.title} - ${index + 1}" loading="lazy">`;
+            slide.innerHTML = `<img src="${project.folder}${imgName}" alt="${project.title} - Foto ${index + 1}" loading="lazy">`;
             carouselTrack.appendChild(slide);
             
             const dot = document.createElement('div');
@@ -299,6 +354,10 @@ document.addEventListener('DOMContentLoaded', () => {
         dots.forEach((dot, index) => {
             dot.classList.toggle('active', index === currentSlide);
         });
+
+        if (carouselCounter) {
+            carouselCounter.innerText = `Foto ${currentSlide + 1} de ${slidesCount}`;
+        }
     }
 
     function goToSlide(index) {
@@ -356,6 +415,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
     });
+    window.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('active')) return;
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
 
     // --- Tab Filtering ---
     tabBtns.forEach(btn => {
@@ -365,6 +430,45 @@ document.addEventListener('DOMContentLoaded', () => {
             renderProjects(btn.dataset.filter);
         });
     });
+
+    // --- FAQ Accordion ---
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const questionBtn = item.querySelector('.faq-question');
+        if (!questionBtn) return;
+        questionBtn.addEventListener('click', () => {
+            const isOpen = item.classList.contains('active');
+            faqItems.forEach(other => {
+                other.classList.remove('active');
+                const btn = other.querySelector('.faq-question');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+                item.classList.add('active');
+                questionBtn.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+
+    // --- Quick Quote Simulator (WhatsApp Lead Generator) ---
+    const quickQuoteForm = document.getElementById('quick-quote-form');
+    if (quickQuoteForm) {
+        quickQuoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const service = document.getElementById('quote-service').value;
+            const location = document.getElementById('quote-location').value;
+            const urgency = document.getElementById('quote-urgency').value;
+
+            const message = `Olá Mestre Ivanildo! Vim pelo site da R-SENA e gostaria de solicitar um orçamento:\n\n` +
+                `*Serviço:* ${service}\n` +
+                `*Local da Obra:* ${location}\n` +
+                `*Previsão de Início:* ${urgency}\n\n` +
+                `Podemos conversar sobre o projeto?`;
+
+            const whatsappUrl = `https://wa.me/5565984590908?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        });
+    }
 
     // --- Scroll Animations (Intersection Observer) ---
     function handleReveal() {
@@ -420,6 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Initial render
+    updateTabCounts();
     renderProjects();
     handleReveal();
 });
