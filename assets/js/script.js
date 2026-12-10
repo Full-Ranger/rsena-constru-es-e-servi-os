@@ -246,6 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // --- Gallery Logic ---
     function renderProjects(filter = 'all') {
+        if (!galleryContainer) return;
         galleryContainer.innerHTML = '';
         
         const filtered = projects.filter(p => {
@@ -265,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="project-photo-count">
                     <i class="fas fa-camera"></i> ${photosTotal} ${photosTotal > 1 ? 'fotos' : 'foto'}
                 </div>
-                <img src="${project.mainImg}" alt="${project.title} em ${project.location} - R-SENA Construções" loading="lazy">
+                <img src="${project.mainImg}" alt="${project.title} em ${project.location} - R-SENA Construções" loading="lazy" decoding="async">
                 <div class="project-overlay">
                     <p>${project.location}</p>
                     <h3>${project.title}</h3>
@@ -283,7 +284,21 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(handleReveal, 100);
     }
 
+    // Carrega apenas o slide atual e os vizinhos imediatos (evita baixar 100+ fotos ao abrir o modal)
+    function hydrateSlide(index) {
+        if (!carouselTrack || slidesCount === 0) return;
+        const normalized = (index + slidesCount) % slidesCount;
+        const slide = carouselTrack.children[normalized];
+        if (!slide) return;
+        const img = slide.querySelector('img[data-src]');
+        if (img) {
+            img.src = img.dataset.src;
+            img.removeAttribute('data-src');
+        }
+    }
+
     function openModal(project) {
+        if (!modal || !carouselTrack) return;
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
         
@@ -326,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sortedImages.forEach((imgName, index) => {
             const slide = document.createElement('div');
             slide.className = 'carousel-slide';
-            slide.innerHTML = `<img src="${project.folder}${imgName}" alt="${project.title} - Foto ${index + 1}" loading="lazy">`;
+            slide.innerHTML = `<img data-src="${project.folder}${imgName}" alt="${project.title} - Foto ${index + 1}" decoding="async">`;
             carouselTrack.appendChild(slide);
             
             const dot = document.createElement('div');
@@ -353,6 +368,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateCarousel() {
+        if (!carouselTrack) return;
+        hydrateSlide(currentSlide);
+        hydrateSlide(currentSlide + 1);
+        hydrateSlide(currentSlide - 1);
+
         carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
         
         const dots = document.querySelectorAll('.dot');
@@ -382,49 +402,63 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCarousel();
     }
 
-    prevBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        prevSlide();
-    });
-    
-    nextBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        nextSlide();
-    });
+    if (prevBtn && nextBtn && carouselTrack && modal && closeModalBtn) {
+        prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            prevSlide();
+        });
+        
+        nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            nextSlide();
+        });
 
-    // Swipe support
-    let touchStartX = 0;
-    let touchEndX = 0;
+        // Swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
 
-    carouselTrack.addEventListener('touchstart', e => {
-        touchStartX = e.changedTouches[0].screenX;
-    }, {passive: true});
+        carouselTrack.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, {passive: true});
 
-    carouselTrack.addEventListener('touchend', e => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-    }, {passive: true});
+        carouselTrack.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, {passive: true});
 
-    function handleSwipe() {
-        const swipeThreshold = 50;
-        if (touchEndX < touchStartX - swipeThreshold) nextSlide();
-        if (touchEndX > touchStartX + swipeThreshold) prevSlide();
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) nextSlide();
+            if (touchEndX > touchStartX + swipeThreshold) prevSlide();
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (!modal.classList.contains('active')) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
     }
 
-    function closeModal() {
-        modal.classList.remove('active');
-        document.body.style.overflow = 'auto';
-    }
-
-    closeModalBtn.addEventListener('click', closeModal);
-    window.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-    });
-    window.addEventListener('keydown', (e) => {
-        if (!modal.classList.contains('active')) return;
-        if (e.key === 'Escape') closeModal();
-        if (e.key === 'ArrowRight') nextSlide();
-        if (e.key === 'ArrowLeft') prevSlide();
+    // --- Interactive Before / After Sliders ---
+    document.querySelectorAll('.ba-slider').forEach(slider => {
+        const range = slider.querySelector('.ba-range');
+        if (!range) return;
+        const updatePos = () => {
+            slider.style.setProperty('--pos', `${range.value}%`);
+        };
+        range.addEventListener('input', updatePos);
+        range.addEventListener('change', updatePos);
+        updatePos();
     });
 
     // --- Tab Filtering ---
@@ -463,10 +497,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const service = document.getElementById('quote-service').value;
             const location = document.getElementById('quote-location').value;
             const urgency = document.getElementById('quote-urgency').value;
+            const stageEl = document.getElementById('quote-stage');
+            const stage = stageEl ? stageEl.value : '';
 
             const message = `Olá Mestre Ivanildo! Vim pelo site da R-SENA e gostaria de solicitar um orçamento:\n\n` +
                 `*Serviço:* ${service}\n` +
                 `*Local da Obra:* ${location}\n` +
+                (stage ? `*Situação Atual:* ${stage}\n` : '') +
                 `*Previsão de Início:* ${urgency}\n\n` +
                 `Podemos conversar sobre o projeto?`;
 
@@ -529,7 +566,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Initial render
-    updateTabCounts();
-    renderProjects();
+    if (galleryContainer) {
+        updateTabCounts();
+        renderProjects();
+    }
     handleReveal();
 });
