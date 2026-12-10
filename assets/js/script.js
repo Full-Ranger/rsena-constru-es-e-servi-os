@@ -8,25 +8,30 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Data Management ---
     const projects = [
         {
-            id: 'obra-chapada',
-            title: 'Obra Chapada dos Guimarães',
-            location: 'Chapada dos Guimarães - MT',
+            id: 'obra-florais-chapada',
+            title: 'Obra Condomínio Florais Chapada',
+            location: 'Condomínio Florais, Chapada dos Guimarães - MT',
             status: 'Em Execução',
             category: 'execucao',
             categories: ['residencial', 'execucao'],
-            typeLabel: 'Residencial Alto Padrão',
-            description: 'Construção residencial de alto padrão em Chapada dos Guimarães. Execução cuidadosa da fundação, perfurações profundas, concretagem e estruturação de alvenaria e pilares reforçados.',
-            mainImg: 'assets/img/IMAGENS/OBRA-CHAPADA/20260902_141943.jpg.webp',
-            folder: 'assets/img/IMAGENS/OBRA-CHAPADA/',
+            typeLabel: 'Condomínio Fechado • Alto Padrão',
+            description: 'Construção residencial de alto padrão em andamento no Condomínio Florais, em Chapada dos Guimarães. Execução completa desde as fundações, vigas baldrame e concretagem de laje até a estruturação do segundo pavimento, alvenaria, pilares reforçados e execução da escada.',
+            mainImg: 'assets/img/IMAGENS/OBRA-FLORAIS-CHAPADA/20261210_05_fachada-sobrado.webp',
+            folder: 'assets/img/IMAGENS/OBRA-FLORAIS-CHAPADA/',
             images: [
-                '20260902_141943.jpg.webp', '20260902_141122.jpg.webp',
-                '1ce30f84-ac68-4817-9941-d608fa8f5d42.jpg', '26584662-cf23-4782-807c-534d799d6355.jpg',
-                '49cd63bf-9655-4d71-b3b6-09b6605fbf23.jpg', '4d6cce3b-cb83-42ba-8993-6b0d085e25e3.jpg',
-                '6a4b00f4-5802-4dab-a393-a02f2e6989f5.jpg', '7c77cc27-41ff-4bc9-a95b-3e9ff833dadc.jpg',
-                '7e874bdb-6b66-49f9-93eb-ae72aac92233.jpg', '9eb82d28-e3ae-4d87-a23c-8197fd58dffa.jpg',
-                'a24753a4-a84d-4a3d-971a-a8aec13b93e4.jpg', 'abed54e3-17bc-4025-b1ce-0aeaad641d37.jpg',
-                'ad53ef65-18f4-4120-8059-b052b3e63b5f.jpg', 'ba1833dc-7a71-4b4f-9a32-ecfb2d21c068.jpg',
-                'cecff25d-8229-48bc-b11f-aa043b1e4a08.jpg', 'f03059fa-6150-4cee-9874-7f426ddc3c68.jpg'
+                '20261210_05_fachada-sobrado.webp', '20261210_04_lateral-sobrado.webp',
+                '20261210_03_escada-degraus.webp', '20261210_02_escada-lateral.webp',
+                '20261210_01_escada-estrutura.webp', '20261207_112626_fachada-alvenaria.webp',
+                '20261207_112537_frente-obra.webp', '20261116_084854_pavimento-superior-pilares.webp',
+                '20261116_084853_pavimento-superior-alvenaria.webp', '20261116_084706_escoramento-laje.webp',
+                '20260918_14_fundacao-sapata.webp', '20260918_13_baldrame-formas.webp',
+                '20260918_12_baldrame-geral.webp', '20260918_11_baldrame-ferragem.webp',
+                '20260918_10_concretagem-base.webp', '20260918_09_equipe-fundacao.webp',
+                '20260918_08_equipe-pilares.webp', '20260918_07_canteiro-equipe.webp',
+                '20260918_06_canteiro-vista.webp', '20260918_05_armacao-ferragens.webp',
+                '20260918_04_escavacao-sapatas.webp', '20260918_03_gabarito-obra.webp',
+                '20260918_02_marcacao-terreno.webp', '20260918_01_tapume-inicio.webp',
+                '20260902_141943_fundacao-geral.webp', '20260902_141122_sapata-armada.webp'
             ]
         },
         {
