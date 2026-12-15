@@ -449,18 +449,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- Interactive Before / After Sliders ---
-    document.querySelectorAll('.ba-slider').forEach(slider => {
-        const range = slider.querySelector('.ba-range');
-        if (!range) return;
-        const updatePos = () => {
-            slider.style.setProperty('--pos', `${range.value}%`);
-        };
-        range.addEventListener('input', updatePos);
-        range.addEventListener('change', updatePos);
-        updatePos();
-    });
-
     // --- Tab Filtering ---
     tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
