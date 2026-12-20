@@ -500,6 +500,55 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- Engineering Partnership Routing (B2B WhatsApp Lead Generator) ---
+    const partnerRoutingForm = document.getElementById('partner-routing-form');
+    const partnerPills = document.querySelectorAll('.partner-pill');
+    const partnerScenarioInput = document.getElementById('partner-scenario');
+    const partnerCardTriggers = document.querySelectorAll('.partner-select-trigger');
+    const partnerRoutingCol = document.getElementById('canal-engenheiros');
+
+    function setPartnerScenario(value) {
+        if (partnerScenarioInput) partnerScenarioInput.value = value;
+        partnerPills.forEach(pill => {
+            pill.classList.toggle('active', pill.dataset.value === value);
+        });
+    }
+
+    partnerPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            setPartnerScenario(pill.dataset.value);
+        });
+    });
+
+    partnerCardTriggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const scenario = trigger.dataset.partnerScenario;
+            if (scenario) setPartnerScenario(scenario);
+            if (partnerRoutingCol) {
+                partnerRoutingCol.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+    });
+
+    if (partnerRoutingForm) {
+        partnerRoutingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const scenario = partnerScenarioInput ? partnerScenarioInput.value : 'Parceria Técnica';
+            const workType = document.getElementById('partner-type').value;
+            const region = document.getElementById('partner-region').value;
+            const role = document.getElementById('partner-role').value;
+
+            const message = `Olá Mestre Ivanildo! Sou ${role} e acessei o canal exclusivo de parcerias no site da R-SENA.\n\n` +
+                `*Formato da Parceria:* ${scenario}\n` +
+                `*Perfil da Obra:* ${workType}\n` +
+                `*Região:* ${region}\n\n` +
+                `Gostaria de alinhar a execução dessa obra em parceria com sua equipe.`;
+
+            const whatsappUrl = `https://wa.me/5565984590908?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        });
+    }
+
     // --- Scroll Animations (Intersection Observer) ---
     function handleReveal() {
         const reveals = document.querySelectorAll('.reveal');
